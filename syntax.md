@@ -4,6 +4,7 @@ Spool's syntax is currently very limited, consisting only of
 - Expressions
 - Blocks
 - Identifiers
+- Functions
 
 There are many more features planned, of which the outline you can find on the [homepage](https://github.com/SunkenPotato/spool/).
 
@@ -87,4 +88,33 @@ bind w = "Hello, world"
 ```
 bind x = 5
 bind x = 10
+```
+
+## Function
+Functions consist of an [**identifier**](#identifier), [**parameters**](#binding-references), and an [**expression**](#expression).
+The syntax for defining them looks like this:
+```
+func $id($params...) $body
+```
+Return types and parameter types are not specified.
+Calling functions have a similar syntax to other languages:
+```
+$id($params...)
+```
+Function calls can be used as [expressions](#expression).
+
+### Examples:
+```
+func add(a, b) => a + b
+```
+That can also be expressed as:
+```
+func add(a, b) => { 
+   a + b
+}
+```
+```
+func sub5(a) => {
+   a - 5
+}
 ```
